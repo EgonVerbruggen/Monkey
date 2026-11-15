@@ -25,7 +25,7 @@ namespace Monkey.Service;
 internal sealed class UpdateWorker(GuardEngine engine) : BackgroundService
 {
     /// <summary>Woher Updates kommen. Forks tragen hier ihr eigenes Repo ein.</summary>
-    private const string Repo = "fcspcs/Monkey";
+    private const string Repo = "EgonVerbruggen/Monkey";
 
     private const string SetupAssetName = "MonkeySetup.exe";
     private const string ManifestAssetName = "update.json";
