@@ -108,6 +108,13 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // Geen beperkt account: geen overlay, geen tray-icoon.
+        if (!LimitedUsers.Contains(Environment.UserName))
+        {
+            Shutdown();
+            return;
+        }
+
         // Nur fuer Testlaeufe gegen eine zweite, umgeleitete Dienstinstanz.
         var pipeOverride = ArgumentValue(e.Args, "--pipe");
         if (pipeOverride is not null) Paths.UseTestLocation(null, pipeOverride);

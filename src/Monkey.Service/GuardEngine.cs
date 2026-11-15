@@ -111,7 +111,8 @@ internal sealed class GuardEngine
 
     public GuardEngine(Func<List<Native.SessionInfo>>? sessions = null)
     {
-        _sessions = sessions ?? Native.EnumerateSessions;
+        _sessions = sessions ?? (() => Native.EnumerateSessions()
+            .Where(s => LimitedUsers.Contains(s.UserName)).ToList());
         _state = _store.Load();
         _clock = new TrustedClock(_state.TrustedNow == default ? null : _state.TrustedNow, _state.ClockTamperEvents);
         _lastSave = _clock.Now;
